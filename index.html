@@ -135,9 +135,9 @@ const googleRoutes={
 const fullDayRoutes={
  'plan2-day2':{sequence:'12:10 인천 출발 → 마드리드 공항 도착 → 203번 공항버스 → 시벨레스 → MyHouseSpain 체크인',route:['마드리드 공항 T1 → MyHouseSpain','Aeropuerto T1 - Llegadas, Madrid',madridStay,'transit'],note:'전체 지도는 T1에서 숙소까지의 대중교통 검색입니다. 203번 공항버스와 시벨레스 이후 도보 경로는 구간 버튼에서 따로 확인할 수 있습니다.'},
  'plan2-day3':{sequence:'MyHouseSpain 출발 → 왕궁 → 마요르 광장 → 까르푸 → 솔 → MyHouseSpain 복귀',loop:['기본 도보 2.4 km · 숙소 출발·복귀',madridStay,madridStay,'walking',[armeria,'Plaza Mayor, Madrid','Carrefour City, Calle Mayor 11, Madrid',solSquare]],note:'오후 자라는 숙소에서 별도 왕복하는 선택 일정입니다.'},
- 'plan2-day4':{sequence:'MyHouseSpain → 솔역 L1 → 테투안역 → 우에스카 인근 잠정 집결 → 톨레도·세고비아 투어 → 마드리드 하차 → MyHouseSpain',maps:[0],note:'지도는 숙소에서 잠정 집결지까지 표시합니다. 테투안역 이후 도보는 구간 버튼에서 확인할 수 있고, 투어 차량 경로와 정확한 탑승·하차 위치는 운영사 확인 전입니다.'},
- 'plan2-day5':{sequence:'MyHouseSpain 체크아웃 → 택시 → 아토차 고속열차역 → iryo 11:22 출발 → 14:39 산츠 도착 → 바르셀로나 숙소',maps:[0,1],note:'아토차역 10:15~10:25 도착 목표는 11:22 추천 열차 기준입니다. 산츠 이후 지도는 그라시아 방면 예시입니다.'},
- 'plan2-day6':{sequence:'바르셀로나 숙소 → 그라시아 거리 → 선택 자라 쇼핑 → 선택 카사 바트요 야경 → 숙소 복귀',maps:[0],note:'숙소 주소가 정해지면 출발·복귀 경로를 확정할 수 있습니다.'}
+ 'plan2-day4':{sequence:'MyHouseSpain → 솔역 L1 → 테투안역 → 우에스카 인근 잠정 집결 → 톨레도·세고비아 투어 → 마드리드 하차 → MyHouseSpain',note:'지도는 숙소에서 잠정 집결지까지 표시합니다. 테투안역 이후 도보는 구간 버튼에서 확인할 수 있고, 투어 차량 경로와 정확한 탑승·하차 위치는 운영사 확인 전입니다.'},
+ 'plan2-day5':{sequence:'MyHouseSpain 체크아웃 → 택시 → 아토차 고속열차역 → iryo 11:22 출발 → 14:39 산츠 도착 → 바르셀로나 숙소',note:'아토차역 10:15~10:25 도착 목표는 11:22 추천 열차 기준입니다. 산츠 이후 경로는 위 구간 버튼에서 확인할 수 있습니다.'},
+ 'plan2-day6':{sequence:'바르셀로나 숙소 → 그라시아 거리 → 선택 자라 쇼핑 → 선택 카사 바트요 야경 → 숙소 복귀',note:'숙소 주소가 정해지면 출발·복귀 경로를 확정할 수 있습니다.'}
 };
 const walkingNotes={
  'plan2':[['2/2','1.4 km · 시벨레스 하차 후'],['2/3','2.4 km 기본 · 자라 왕복 +1.4 km'],['2/4','약 1.0 km · 투어 집결 구역까지'],['2/5','숙소 → 아토차역은 택시 · 하차 후 역 내부 도보'],['2/6','0.45 km · 자라 → 카사 바트요 구간']],
@@ -358,9 +358,8 @@ function routeMapPanel(routes,fullDay){
  }
  function selectRoute(index){
   if(index===0){
-   const route=fullDay.route||fullDay.loop;
-   const maps=route?[route]:fullDay.maps.map(i=>routes[i]);
-   display.replaceChildren(visualElement('p','sub',fullDay.sequence),visualElement('p','sub',fullDay.note),...maps.map(showRoute));
+   const route=fullDay.route||fullDay.loop||routes[0];
+   display.replaceChildren(visualElement('p','sub',fullDay.sequence),visualElement('p','sub',fullDay.note),showRoute(route));
   }else{
    display.replaceChildren(showRoute(routes[index-1]));
   }
