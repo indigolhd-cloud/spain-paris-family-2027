@@ -33,7 +33,7 @@
 </ul>
 <h3>날짜별 요약</h3>
 <ul class="outline">
-<li><a href="#plan2-day2"><strong>2/2 마드리드 도착</strong></a> — 공항에서 MyHouseSpain으로 이동해 체크인.</li>
+<li><a href="#plan2-day2"><strong>2/2 마드리드 도착</strong></a> — 공항 VTC 픽업 구역에서 Uber를 타고 MyHouseSpain으로 이동.</li>
 <li><a href="#plan2-day3"><strong>2/3 마드리드</strong></a> — 오전 왕궁 한국어 투어 후보, 마요르 광장, 장보기, 오후 선택 자라 쇼핑.</li>
 <li><a href="#plan2-day4"><strong>2/4 톨레도·세고비아</strong></a> — 마드리드 우에스카 거리 인근 집결 예정. 한국어 가이드와 대성당·알카사르 관람 후 복귀.</li>
 <li><a href="#plan2-day5"><strong>2/5 마드리드 → 바르셀로나</strong></a> — MyHouseSpain 체크아웃 → 택시로 아토차역 → iryo로 산츠역.</li>
@@ -88,7 +88,7 @@ const status=document.getElementById("status");
 async function copyPlace(name){
  field.value=name;
  try{await navigator.clipboard.writeText(name);status.textContent='복사했습니다: '+name;return true;}
- catch{field.focus();field.select();let copied=false;try{copied=document.execCommand('copy')}catch{}status.textContent=copied?'복사했습니다: '+name:'장소 이름을 선택했습니다. 기기의 복사 메뉴를 사용하세요.';return copied;}
+ catch{field.focus();field.select();let copied=false;try{copied=document.execCommand('copy')}catch{}status.textContent=copied?'복사했습니다: '+name:'복사할 내용을 선택했습니다. 기기의 복사 메뉴를 사용하세요.';return copied;}
 }
 function placeActions(name){
  const actions=document.createElement('div');actions.className='actions';
@@ -101,18 +101,27 @@ const solEntrance='Calle de Preciados 1, Madrid';
 const atochaStation='Madrid Puerta de Atocha Almudena Grandes';
 const armeria='Plaza de la Armería, Madrid';
 const solSquare='Puerta del Sol, Madrid';
-const cibeles='Plaza de Cibeles, Madrid';
+const uberAirport='Aeropuerto Adolfo Suárez Madrid-Barajas (MAD)';
+const uberDestination='Calle de Trujillos 7, 28013 Madrid';
+const uberPickups=[
+ ['T1 · P1 1층',uberAirport+' – Terminal 1, Parking P1, Planta 1, Zona VTC','VTC/Uber 표지 → 12번 출구 → 횡단보도 → P1 주차장 입구 → 오른쪽 엘리베이터로 1층.'],
+ ['T2 · Express P2',uberAirport+' – Terminal 2, Parking Express P2, Zona VTC','VTC/Uber 표지 → 18번 출구 → 밖에서 왼쪽 → VTC 표지에서 오른쪽 횡단보도 → 지붕이 있는 구역을 지나 픽업 위치.'],
+ ['T4 · P4 모듈 D',uberAirport+' – Terminal 4, Parking P4, Módulo D, Zona VTC','VTC 표지를 따라 무빙워크로 위층 이동 → 왼쪽 모듈 D 표지 → 연결 다리 건너 정산기에서 왼쪽 → 모듈 D의 앱 지정 픽업 위치.']
+];
+const uberCopyItems=[
+ ['출발 공항',uberAirport,'Uber에서 실제 도착 터미널과 앱이 지정한 픽업 위치를 선택하세요.'],
+ ...uberPickups,
+ ['목적지 · MyHouseSpain',uberDestination,'지도 핀의 도로명과 번지가 맞는지 확인하세요.'],
+ ['짐이 모두 들어가는지 문의','Somos cinco pasajeros y llevamos tres maletas medianas. ¿Caben todos los pasajeros y las tres maletas en el vehículo?','승객 5명과 중형 캐리어 3개가 차량에 모두 들어가나요?'],
+ ['탑승 인원과 짐 조건 전달','Somos cinco pasajeros y llevamos tres maletas medianas. Todos los pasajeros y las tres maletas tienen que caber en el vehículo.','승객 5명이고 중형 캐리어 3개가 있습니다. 차량에 모두 들어가야 합니다.'],
+ ['정확한 픽업 위치 문의','¿En qué planta y en qué zona exacta debemos esperarle?','몇 층의 어느 구역에서 기다리면 될까요?']
+];
 const barcelonaSants='Barcelona Sants, Barcelona';
 const madridZara='ZARA, Plaza de España 19, Madrid';
 const barcelonaZara='ZARA, Passeig de Gràcia 16, Barcelona';
 const batllo='Casa Batlló, Barcelona';
 const googleRoutes={
- 'plan2-day2':[
-  ['공항 도착층 → 시벨레스 (T1 기준)','Aeropuerto T1 - Llegadas, Madrid',cibeles,'transit'],
-  ['T2 → 시벨레스','Aeropuerto T2 - Llegadas, Madrid',cibeles,'transit'],
-  ['T4 → 시벨레스','Aeropuerto T4, Madrid',cibeles,'transit'],
-  ['시벨레스 → 숙소',cibeles,madridStay,'walking']
- ],
+ 'plan2-day2':uberPickups.map(([label,pickup])=>[label+' → 숙소 · Uber',pickup,uberDestination,'driving']),
  'plan2-day3':[
   ['숙소 → 왕궁',madridStay,armeria,'walking'],
   ['왕궁 → 마요르 광장 → 까르푸 → 솔',armeria,solSquare,'walking',['Plaza Mayor, Madrid','Carrefour City, Calle Mayor 11, Madrid']],
@@ -133,27 +142,21 @@ const googleRoutes={
  ]
 };
 const fullDayRoutes={
- 'plan2-day2':{sequence:'12:10 인천 출발 → 마드리드 공항 도착 → 203번 공항버스 → 시벨레스 → MyHouseSpain 체크인',route:['마드리드 공항 T1 → MyHouseSpain','Aeropuerto T1 - Llegadas, Madrid',madridStay,'transit'],note:'전체 지도는 T1에서 숙소까지의 대중교통 검색입니다. 203번 공항버스와 시벨레스 이후 도보 경로는 구간 버튼에서 따로 확인할 수 있습니다.'},
+ 'plan2-day2':{sequence:'12:10 인천 출발 → 마드리드 공항 도착 → 수하물 수령 → Uber 픽업 구역 → MyHouseSpain 체크인',note:'전체 지도는 T1 픽업 예시입니다. 실제 도착 터미널 버튼을 선택하고 앱이 지정한 픽업 위치를 확인하세요.'},
  'plan2-day3':{sequence:'MyHouseSpain 출발 → 왕궁 → 마요르 광장 → 까르푸 → 솔 → MyHouseSpain 복귀',loop:['기본 도보 2.4 km · 숙소 출발·복귀',madridStay,madridStay,'walking',[armeria,'Plaza Mayor, Madrid','Carrefour City, Calle Mayor 11, Madrid',solSquare]],note:'오후 자라는 숙소에서 별도 왕복하는 선택 일정입니다.'},
  'plan2-day4':{sequence:'MyHouseSpain → 솔역 L1 → 테투안역 → 우에스카 인근 잠정 집결 → 톨레도·세고비아 투어 → 마드리드 하차 → MyHouseSpain',note:'지도는 숙소에서 잠정 집결지까지 표시합니다. 테투안역 이후 도보는 구간 버튼에서 확인할 수 있고, 투어 차량 경로와 정확한 탑승·하차 위치는 운영사 확인 전입니다.'},
  'plan2-day5':{sequence:'MyHouseSpain 체크아웃 → 택시 → 아토차 고속열차역 → iryo 11:22 출발 → 14:39 산츠 도착 → 바르셀로나 숙소',note:'아토차역 10:15~10:25 도착 목표는 11:22 추천 열차 기준입니다. 산츠 이후 경로는 위 구간 버튼에서 확인할 수 있습니다.'},
  'plan2-day6':{sequence:'바르셀로나 숙소 → 그라시아 거리 → 선택 자라 쇼핑 → 선택 카사 바트요 야경 → 숙소 복귀',note:'숙소 주소가 정해지면 출발·복귀 경로를 확정할 수 있습니다.'}
 };
 const walkingNotes={
- 'plan2':[['2/2','1.4 km · 시벨레스 하차 후'],['2/3','2.4 km 기본 · 자라 왕복 +1.4 km'],['2/4','약 1.0 km · 투어 집결 구역까지'],['2/5','숙소 → 아토차역은 택시 · 하차 후 역 내부 도보'],['2/6','0.45 km · 자라 → 카사 바트요 구간']],
- 'plan2-day2':[['확인 구간','1.4 km · 시벨레스 광장 → 숙소 · 공항 터미널 내부 도보 제외']],
+ 'plan2':[['2/2','공항 → 숙소 Uber · 픽업 구역까지 도보'],['2/3','2.4 km 기본 · 자라 왕복 +1.4 km'],['2/4','약 1.0 km · 투어 집결 구역까지'],['2/5','숙소 → 아토차역은 택시 · 하차 후 역 내부 도보'],['2/6','0.45 km · 자라 → 카사 바트요 구간']],
+ 'plan2-day2':[['도보 범위','도착홀 → Uber 픽업 구역. 거리는 실제 도착 터미널과 앱 지정 위치에 따라 달라집니다.']],
  'plan2-day3':[['기본 동선','2.4 km · 숙소 → 왕궁 → 마요르 광장 → 까르푸 → 솔 → 숙소'],['자라 왕복 선택','+1.4 km · 기본과 합계 3.8 km · 관람·매장 내부와 추가 간식 경유 제외']],
  'plan2-day4':[['잠정 집결지까지','약 1.0 km · 숙소 → 솔역 및 테투안역 → 우에스카 거리 · 투어 관람·복귀 제외']],
  'plan2-day5':[['마드리드에서','숙소에서 아토차역까지 택시 · 역 내부 도보 거리는 배정된 탑승구에 따라 달라집니다.']],
  'plan2-day6':[['확인 구간','0.45 km · 자라 16번지 → 카사 바트요 · 숙소 왕복과 추가 산책 제외']]
 };
 const transitGuides={
- 'plan2-day2':[
-  ['공항버스 203 · T1 탑승 위치','T1 도착층 바깥 EMT 정류장 3540. 짐을 찾고 노란 Exprés Aeropuerto 표지를 따라갑니다.','Aeropuerto T1 - Llegadas, Madrid Barajas'],
-  ['공항버스 203 · T2 탑승 위치','T2 도착층 바깥 EMT 정류장 3542. 항공권의 실제 도착 터미널을 기준으로 선택하세요.','Aeropuerto T2 - Llegadas, Madrid Barajas'],
-  ['공항버스 203 · T4 탑승 위치','T4 터미널 바깥 EMT 정류장 5726. T3 도착 시에는 T2 정류장으로 이동합니다.','Aeropuerto T4, parada EMT 5726, Madrid'],
-  ['시벨레스 하차 → 숙소','시내행 203(야간 구글 지도 표기 N27)은 시벨레스에서 하차합니다. 낮 시내행 정류장 69는 레콜레토스 대로 쪽입니다. 시벨레스 광장에서 숙소까지 그란비아 경유 도보 약 20분·1.4km.','Plaza de Cibeles, Madrid',madridStay,'walking']
- ],
  'plan2-day3':[
   ['숙소 → 왕궁 투어 집결지','Calle de Vergara 경유 도보 약 10분·750m. 투어 안내의 아르메리아 광장 기준입니다.',madridStay,'Plaza de la Armería, Madrid','walking'],
   ['왕궁 → 마요르 광장 → 까르푸 → 솔','구시가지 도보 동선입니다. 구글 지도에서 왕궁 출발과 솔 도착 사이에 마요르 광장과 까르푸를 표시합니다.','Plaza de la Armería, Madrid','Puerta del Sol, Madrid','walking','Plaza Mayor, Madrid|Carrefour City, Calle Mayor 11, Madrid'],
@@ -177,7 +180,7 @@ const days={
  'plan2-day2':[
   ['12:10 · 인천공항 출발','Incheon International Airport','2027년 2월 2일 마드리드행. 출발 터미널은 예약서에서 확인합니다.'],
   ['마드리드 공항 도착','Aeropuerto Adolfo Suárez Madrid-Barajas','도착 시각과 터미널은 항공권에서 확인합니다.'],
-  ['마드리드 숙소 도착 · 체크인',madridStay,'마드리드 공항에서 Calle de Trujillos 7의 MyHouseSpain으로 이동합니다. 체크인 후 휴식합니다.']
+  ['Uber로 마드리드 숙소 도착 · 체크인',madridStay,'짐을 찾은 뒤 실제 도착 터미널의 VTC 픽업 구역에서 Uber를 타고 Calle de Trujillos 7로 이동합니다.']
  ],
  'plan2-day3':[
   ['오전 후보 · 마드리드 왕궁 한국어 투어','Plaza de la Armería, Palacio Real de Madrid','아르메리아 광장 집결 안내. 국가 공인 가이드와 왕궁 내부를 약 2시간 관람합니다. 당일 시작 시각은 확인 전입니다.'],
@@ -557,9 +560,28 @@ for(const [day,visual] of Object.entries(plan2Visuals)){
    link.target='_blank';
    link.rel='noopener';
    item.append(visualElement('strong','',title),visualElement('div','',note),link);
-   if(origin===cibeles)addLandmarkNotes(item,cibeles);
    guide.append(item);
   }
+  mapFrame.after(guide);
+ }
+ if(day==='plan2-day2'){
+  const guide=visualElement('section','day-visual');
+  guide.append(visualElement('h3','','Uber 픽업 안내 · 눌러서 복사'),visualElement('p','sub','일반 Uber Van(승객 최대 6명)을 먼저 확인하세요. 기사에게 중형 캐리어 3개 적재 가능 여부를 확인하고, 앱에 표시되는 도착 터미널의 픽업 위치를 따르세요. Van XL의 픽업 위치는 별도로 안내될 수 있습니다.'));
+  for(const [label,value,note] of uberCopyItems){
+   const item=visualElement('div','sub');
+   const actions=visualElement('div','actions');
+   const button=visualElement('button','',value+' · 복사');
+   const feedback=visualElement('span','');
+   feedback.setAttribute('role','status');
+   button.type='button';
+   button.onclick=async()=>{feedback.textContent=await copyPlace(value)?'복사했습니다.':'상단 입력란에서 복사할 수 있습니다.';};
+   actions.append(button,feedback);
+   item.append(visualElement('strong','',label),visualElement('div','',note),actions);
+   guide.append(item);
+  }
+  const source=visualElement('a','sub','Uber 공항 픽업 공식 안내');
+  source.href='https://www.uber.com/global/es/r/airports/mad/pickup/';source.target='_blank';source.rel='noopener';
+  guide.append(source);
   mapFrame.after(guide);
  }
  if(googleRoutes[day]){
