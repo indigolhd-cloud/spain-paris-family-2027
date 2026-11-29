@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 스페인·파리 가족여행</title>
+<style>
+.google-route-frame{display:block;width:100%;height:clamp(340px,60vw,540px);border:0;background:#e5f3f8}.google-route-controls{display:flex;gap:.5rem;flex-wrap:wrap;margin:.75rem 1rem}.google-route-controls button{font:inherit;padding:.45rem .65rem;border:1px solid #006a70;border-radius:7px;background:white;color:#005259}.google-route-controls button[aria-pressed=true]{background:#006a70;color:white}.route-art>summary{cursor:pointer;color:#005259;padding:.5rem 0}
+*{box-sizing:border-box}body{margin:0;background:#edf5f5;color:#132f36;font:1rem/1.55 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:1.2rem}h1{line-height:1.2;margin:.5rem 0}h2{margin-top:1.5rem}.map{position:relative;margin:1rem 0}.map img{display:block;width:100%;border-radius:12px}.pin{position:absolute;transform:translate(-50%,-50%);border:2px solid white;background:#006a70;color:white;border-radius:50%;min-width:44px;min-height:44px;font-weight:700}.pin.opt{background:#a94710}.pin.shop{background:#533293}button,a{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #ae4b00;outline-offset:3px}.card{background:white;padding:1rem;border-radius:12px;margin:.6rem 0}.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.5rem}.actions>*{font:inherit;padding:.55rem .7rem;border:1px solid #006a70;border-radius:8px;background:white;color:#005259}.choice{color:#9e3c08;font-weight:700}.hint{color:#37575d}input{width:100%;font:inherit;padding:.6rem;margin-top:.5rem}#status{min-height:1.5em}@media(max-width:520px){.pin{min-width:36px;min-height:36px}.map{margin-bottom:1.5rem}}
+.map{aspect-ratio:3 / 2}.map img{height:auto;aspect-ratio:3 / 2;object-fit:contain}
+.pin.opt{background:#555e65}.card.opt{background:#e7eaec;color:#303940}
+.map .pin{z-index:2;display:grid;place-items:center;width:clamp(32px,5vw,48px);height:clamp(32px,5vw,48px);min-width:0;min-height:0;padding:0;font-size:clamp(16px,2.7vw,23px);line-height:1;box-shadow:0 2px 7px #132f3699}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}.tabs a{display:inline-block;padding:.55rem .85rem;background:white;color:#005259;border:1px solid #006a70;border-radius:8px;text-decoration:none}.tabs a[aria-current]{background:#006a70;color:white}.outline{padding-left:1.4rem}.outline li{margin:.6rem 0}
+.day-visual{margin:1rem 0;border-radius:12px;overflow:hidden;background:#fff;border:1px solid #c5d9df}.day-visual h3{margin:0;background:#093b63;color:#fff;padding:.7rem 1rem}.day-visual .sub{margin:.55rem 1rem;color:#37575d}.route-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:.7rem;padding:.7rem}.route-diagram{background:#e5f3f8;border-radius:10px;padding:.75rem;min-width:0}.route-diagram p{margin:.1rem 0 .5rem}.route-line{display:grid;gap:.35rem;padding-left:.65rem;border-left:3px solid #006a70}.route-line button{display:flex;align-items:center;gap:.5rem;text-align:left;border:0;border-radius:8px;padding:.35rem;background:white;color:#143943;font:inherit}.route-line button.opt{background:#e7eaec}.route-badge{display:inline-grid;place-items:center;width:1.75rem;height:1.75rem;flex:0 0 1.75rem;border-radius:50%;background:#006a70;color:white;font-weight:700}.opt .route-badge{background:#555e65}.visual-timeline{margin:0;padding-left:1.7rem;align-self:center}.visual-timeline li{padding:.35rem;margin:.25rem 0;background:#e7f1f6;border-radius:6px}.day-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;padding:.7rem}.day-tile{min-height:7rem;background:#e7f1f6;border-radius:9px;border-left:5px solid #006a70;padding:.65rem}.day-tile strong{display:block;color:#005259}.day-note{margin:0;padding:.65rem 1rem;background:#e7eaec}.day-visual .hint{font-size:.9rem}.daily-stops .card:focus{outline:2px solid #006a70}@media(max-width:560px){.route-layout{grid-template-columns:1fr}.day-tile{min-height:0}}
+.time-guide{background:#e2f0f5;border-left:4px solid #006a70;border-radius:8px;padding:.65rem .85rem;margin:.65rem 0;color:#153943}.time-guide ul{margin:.2rem 0 0;padding-left:1.2rem}.time-guide li{margin:.15rem 0}.time-guide .hint{font-size:.88rem}.time-guide+.map{margin-top:.55rem}
+.map .food-pin{width:clamp(20px,4.4vw,38px);height:clamp(20px,4.4vw,38px);font-size:clamp(10px,2vw,16px);background:#424b53}
+</style>
+<main>
+<p>2027년 2월 2~15일 · 성인 3명 · 어린이 2명</p>
+<h1>스페인·파리 가족여행</h1>
+<nav class="tabs day-tabs" aria-label="날짜별 일정">
+</nav>
+<div class="card"><label for="selected">길찾기에 사용할 장소</label><input id="selected" readonly placeholder="지도 핀 또는 복사 버튼을 누르세요"><div id="status" role="status"></div></div>
+<section id="plan2" data-panel data-label="전체">
+<h2>전체 일정 · 마드리드 3박과 당일 투어</h2>
+<div class="map" id="plan2-overview"><a href="plan2-overview-updated.svg"><img src="plan2-overview-updated.svg" width="1536" height="1024" alt="전체 여행 지도. 마드리드에서 톨레도·세고비아 당일 투어, 바르셀로나까지 열차, 파리까지 항공 이동"></a></div>
+<div class="card"><strong>마드리드 확정 숙소 · MyHouseSpain – Tranquilo piso cerca de Sol</strong><p>2월 2일 체크인 → 2월 5일 체크아웃 · 3박 · 가족 5명<br>Calle de Trujillos 7, Centro, 28013 Madrid</p><a href="https://www.booking.com/hotel/es/myhousespain-tranquilo-piso-cerca-de-sol.ko.html" target="_blank" rel="noopener">부킹닷컴 숙소 보기</a></div>
+<h3>숙박 요약 · 총 13박</h3>
+<ul class="outline">
+<li><strong>마드리드 3박 · 2/2~5</strong> — 솔–오페라 거점으로 시내 관광과 톨레도·세고비아 한국어 당일 투어.</li>
+<li><strong>바르셀로나 7박 · 2/5~12</strong> — 마드리드에서 고속열차로 이동. 현지에서는 대중교통 이용.</li>
+<li><strong>파리 3박 · 2/12~15</strong> — 바르셀로나에서 항공 이동. 15일 21:00 인천행 출발 일정.</li>
+</ul>
+<h3>날짜별 요약</h3>
+<ul class="outline">
+<li><a href="#plan2-day2"><strong>2/2 마드리드 도착</strong></a> — 공항에서 MyHouseSpain으로 이동해 체크인.</li>
+<li><a href="#plan2-day3"><strong>2/3 마드리드</strong></a> — 오전 왕궁 한국어 투어 후보, 마요르 광장, 장보기, 오후 선택 자라 쇼핑.</li>
+<li><a href="#plan2-day4"><strong>2/4 톨레도·세고비아</strong></a> — 마드리드 우에스카 거리 인근 집결 예정. 한국어 가이드와 대성당·알카사르 관람 후 복귀.</li>
+<li><a href="#plan2-day5"><strong>2/5 마드리드 → 바르셀로나</strong></a> — MyHouseSpain 체크아웃 → 아토차 → 산츠.</li>
+<li><a href="#plan2-day6"><strong>2/6 바르셀로나</strong></a> — 그라시아 거리 산책, 선택 자라 쇼핑과 카사 바트요 야경.</li>
+<li><strong>2/5~12 바르셀로나 · 7박 / 2/12~15 파리 · 3박</strong></li>
+</ul>
+<h3>커피와 빵집 · 선택 일정</h3>
+<ul class="outline">
+<li><a href="#plan2-day2">2월 2일</a> · 커피 제이샤, 한소 카페 2 · 베이커리 산타 에울랄리아, 무세오 델 판 가예고</li>
+<li><a href="#plan2-day3">2월 3일</a> · 커피 루다 카페, 엘 페로 데 파블로프 · 베이커리 노보 문도, 오브라도르 산 프란시스코</li>
+<li><a href="#plan2-day4">2월 4일</a> · 커피 일 카푸치노 · 톨레도, 코페 랩 · 세고비아 · 베이커리 산토 토메 · 톨레도, 산타글로리아 · 세고비아</li>
+<li><a href="#plan2-day5">2월 5일</a> · 아토차역 이동 전 여유가 있을 때 마드리드 커피와 베이커리 선택</li>
+<li><a href="#plan2-day6">2월 6일</a> · 커피 블랙버드 발메스점, 시라 보나비스타점 · 베이커리 발루아르 프로벤사점, 오리고 그라시아점</li>
+</ul>
+<p class="hint">평점은 구글 지도 리뷰를 인용한 공개 자료 기준이며 방문 시 달라질 수 있습니다.</p>
+<p>2월 4일 투어는 예약 전입니다. 2월 5일 iryo는 11:22 아토차 → 14:39 산츠 인피니타를 우선 검토합니다.</p>
+</section>
+<section id="plan2-day2" data-panel data-label="2월 2일" hidden><h2>인천 → 마드리드</h2><h3>시간순 일정</h3><div class="daily-stops"></div></section>
+<section id="plan2-day3" data-panel data-label="2월 3일" hidden><h2>마드리드 왕궁과 구시가지</h2>
+<div class="card"><strong>마드리드 왕궁 · 국가 공인 한국어 가이드 투어</strong><p>약 2시간. 아르메리아 광장에서 시작해 기둥의 방, 대만찬장, 옥좌의 방 등을 둘러봅니다. 상품 안내상 최소 모객 인원은 4명입니다.</p><p>2027년 2월 3일 오전 운영 여부와 시작 시각, 5인 예약 가능 여부, 왕궁 입장권 포함 여부는 확인 전입니다. 정확한 집결 지점과 집결 시각은 예약 안내에서 확인하세요.</p><a href="https://www.klook.com/ko/activity/213683-korean-guide-royal-palace-of-madrid-official-guided-tour/" target="_blank" rel="noopener">클룩 왕궁 한국어 투어 보기</a></div>
+<h3>시간순 일정</h3><div class="daily-stops"></div></section>
+<section id="plan2-day4" data-panel data-label="2월 4일" hidden><h2>톨레도·세고비아 한국어 당일 투어</h2>
+<div class="card"><strong>클룩 상품 · 한국어 가이드 동반</strong><p>상품 안내상 08:20 또는 09:20 집결, 08:30 또는 09:30 출발입니다. 예정 종료는 21:30이며 늦어질 수 있습니다. 방문 순서와 집결지는 변경될 수 있습니다.</p><p>2월 4일 운영 여부, 5인 총액, 입장료·식사비 포함 여부와 추가금은 확인 전입니다. 복귀 후 별도 저녁 예약은 비워둡니다.</p><a href="https://www.klook.com/ko/activity/224544-korean-guide-toledo-segovia-day-tour-from-madrid/" target="_blank" rel="noopener">클룩 한국어 투어 상품 보기</a></div>
+<h3>주요 장소</h3><div class="daily-stops"></div></section>
+<section id="plan2-day5" data-panel data-label="2월 5일" hidden><h2>마드리드 → 바르셀로나</h2>
+<div class="card"><strong>iryo · 2월 5일 아토차 → 산츠</strong><p><strong>추천 11:22 → 14:39 · 인피니타 €45.78</strong>. 오전 체크아웃을 여유 있게 할 수 있습니다. 일찍 도착하려면 09:22 → 12:39 · 인피니타 €43.61.</p>
+<details><summary>조회 시간표와 요금 15편 보기</summary>
+<div style="overflow-x:auto"><table><thead><tr><th scope="col">출발</th><th scope="col">도착</th><th scope="col">소요</th><th scope="col">Inicial</th><th scope="col">Infinita</th><th scope="col">Infinita Bistró</th></tr></thead><tbody>
+<tr><th scope="row">06:09</th><td>09:25</td><td>3시간 16분</td><td>€30.71</td><td>€40.89</td><td>€59.05</td></tr>
+<tr><th scope="row">07:12</th><td>10:20</td><td>3시간 08분</td><td>€30.32</td><td>€41.72</td><td>€57.74</td></tr>
+<tr><th scope="row">07:52</th><td>10:54</td><td>3시간 02분</td><td>€30.35</td><td>€41.80</td><td>€57.95</td></tr>
+<tr><th scope="row">08:17</th><td>11:33</td><td>3시간 16분</td><td>€30.33</td><td>€50.32</td><td>€67.64</td></tr>
+<tr><th scope="row">09:22</th><td>12:39</td><td>3시간 17분</td><td>€31.21</td><td>€43.61</td><td>€60.73</td></tr>
+<tr><th scope="row">09:59</th><td>13:24</td><td>3시간 25분</td><td>€36.69</td><td>€53.87</td><td>€65.87</td></tr>
+<tr style="background:#e2f2ee;font-weight:700"><th scope="row">11:22</th><td>14:39</td><td>3시간 17분</td><td>€31.21</td><td>€45.78</td><td>€62.97</td></tr>
+<tr><th scope="row">12:22</th><td>15:39</td><td>3시간 17분</td><td>€34.71</td><td>€48.34</td><td>€64.35</td></tr>
+<tr><th scope="row">14:42</th><td>18:11</td><td>3시간 29분</td><td>€68.82</td><td>€69.30</td><td>€104.56</td></tr>
+<tr><th scope="row">15:52</th><td>18:54</td><td>3시간 02분</td><td>€33.06</td><td>€52.55</td><td>€68.78</td></tr>
+<tr><th scope="row">16:47</th><td>19:49</td><td>3시간 02분</td><td>€30.35</td><td>€45.55</td><td>€62.77</td></tr>
+<tr><th scope="row">17:22</th><td>20:40</td><td>3시간 18분</td><td>€30.58</td><td>€45.47</td><td>€63.05</td></tr>
+<tr><th scope="row">18:32</th><td>21:35</td><td>3시간 03분</td><td>€30.43</td><td>€45.25</td><td>€63.06</td></tr>
+<tr><th scope="row">19:29</th><td>22:51</td><td>3시간 22분</td><td>€36.69</td><td>€48.97</td><td>€65.87</td></tr>
+<tr><th scope="row">20:22</th><td>23:39</td><td>3시간 17분</td><td>€30.42</td><td>€40.62</td><td>미제공</td></tr>
+</tbody></table></div></details>
+<p>전달받은 조회 가격입니다. 5인 좌석과 최종 결제액은 예약 화면에서 확인해야 합니다.</p><a href="https://iryo.eu/" target="_blank" rel="noopener">iryo 예약 사이트</a></div>
+<h3>시간순 일정</h3><div class="daily-stops"></div></section>
+<section id="plan2-day6" data-panel data-label="2월 6일" hidden><h2>바르셀로나 · 그라시아 거리</h2><h3>시간순 일정</h3><div class="daily-stops"></div></section>
+</main>
+<script>
+const field=document.getElementById("selected");
+const status=document.getElementById("status");
+async function copyPlace(name){
+ field.value=name;
+ try{await navigator.clipboard.writeText(name);status.textContent='복사했습니다: '+name;return true;}
+ catch{field.focus();field.select();let copied=false;try{copied=document.execCommand('copy')}catch{}status.textContent=copied?'복사했습니다: '+name:'장소 이름을 선택했습니다. 기기의 복사 메뉴를 사용하세요.';return copied;}
+}
+function placeActions(name){
+ const actions=document.createElement('div');actions.className='actions';
+ const copy=document.createElement('button');copy.textContent='이름 복사';copy.onclick=()=>copyPlace(name);
+ const link=document.createElement('a');link.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(name);link.textContent='구글 지도에서 열기';link.target='_blank';link.rel='noopener';
+ actions.append(copy,link);return actions;
+}
+const madridStay='MyHouseSpain - Tranquilo piso cerca de Sol, Calle de Trujillos 7, 28013 Madrid';
+const solEntrance='Calle de Preciados 1, Madrid';
+const atochaStation='Madrid Puerta de Atocha Almudena Grandes';
+const armeria='Plaza de la Armería, Madrid';
+const solSquare='Puerta del Sol, Madrid';
+const cibeles='Plaza de Cibeles, Madrid';
+const barcelonaSants='Barcelona Sants, Barcelona';
+const madridZara='ZARA, Plaza de España 19, Madrid';
+const barcelonaZara='ZARA, Passeig de Gràcia 16, Barcelona';
+const batllo='Casa Batlló, Barcelona';
+const googleRoutes={
+ 'plan2-day2':[
+  ['공항 도착층 → 시벨레스 (T1 기준)','Aeropuerto T1 - Llegadas, Madrid',cibeles,'transit'],
+  ['T2 → 시벨레스','Aeropuerto T2 - Llegadas, Madrid',cibeles,'transit'],
+  ['T4 → 시벨레스','Aeropuerto T4, Madrid',cibeles,'transit'],
+  ['시벨레스 → 숙소',cibeles,madridStay,'walking']
+ ],
+ 'plan2-day3':[
+  ['숙소 → 왕궁',madridStay,armeria,'walking'],
+  ['왕궁 → 마요르 광장 → 까르푸 → 솔',armeria,solSquare,'walking',['Plaza Mayor, Madrid','Carrefour City, Calle Mayor 11, Madrid']],
+  ['솔 → 숙소',solSquare,madridStay,'walking'],
+  ['선택 · 자라 왕복',madridStay,madridStay,'walking',[madridZara]]
+ ],
+ 'plan2-day4':[
+  ['숙소 → 테투안 우에스카 거리 (잠정)',madridStay,'Calle de Huesca, Tetuán, Madrid','transit'],
+  ['테투안역 → 우에스카 거리','Tetuán Metro, Madrid','Calle de Huesca, Tetuán, Madrid','walking']
+ ],
+ 'plan2-day5':[
+  ['숙소 → 아토차역',madridStay,atochaStation,'transit'],
+  ['산츠역 → 그라시아역 (숙소 미정)',barcelonaSants,'Passeig de Gràcia Metro, Barcelona','transit']
+ ],
+ 'plan2-day6':[
+  ['자라 → 카사 바트요',barcelonaZara,batllo,'walking'],
+  ['산츠역 → 그라시아역 (산츠 출발 시)',barcelonaSants,'Passeig de Gràcia Metro, Barcelona','transit']
+ ]
+};
+const fullDayRoutes={
+ 'plan2-day2':{sequence:'12:10 인천 출발 → 마드리드 공항 도착 → 203번 공항버스 → 시벨레스 → MyHouseSpain 체크인',maps:[0,3],note:'공항버스 지도는 T1 예시입니다. T2·T4 도착 시 위의 해당 터미널 버튼을 선택하세요.'},
+ 'plan2-day3':{sequence:'MyHouseSpain 출발 → 왕궁 → 마요르 광장 → 까르푸 → 솔 → MyHouseSpain 복귀',loop:['기본 도보 2.4 km · 숙소 출발·복귀',madridStay,madridStay,'walking',[armeria,'Plaza Mayor, Madrid','Carrefour City, Calle Mayor 11, Madrid',solSquare]],note:'오후 자라는 숙소에서 별도 왕복하는 선택 일정입니다.'},
+ 'plan2-day4':{sequence:'MyHouseSpain → 솔역 L1 → 테투안역 → 우에스카 인근 잠정 집결 → 톨레도·세고비아 투어 → 마드리드 하차 → MyHouseSpain',maps:[0,1],note:'투어 차량 경로, 정확한 탑승·하차 위치와 방문 순서는 운영사 확인 전입니다.'},
+ 'plan2-day5':{sequence:'MyHouseSpain 체크아웃 → 솔역 L1 → 아토차 → iryo 11:22 출발 → 14:39 산츠 도착 → 바르셀로나 숙소',maps:[0,1],note:'열차는 추천편입니다. 산츠 이후 지도는 그라시아 방면 예시이며 숙소는 미정입니다.'},
+ 'plan2-day6':{sequence:'바르셀로나 숙소 → 그라시아 거리 → 선택 자라 쇼핑 → 선택 카사 바트요 야경 → 숙소 복귀',maps:[0],note:'숙소 주소가 정해지면 출발·복귀 경로를 확정할 수 있습니다.'}
+};
+const walkingNotes={
+ 'plan2':[['2/2','1.4 km · 시벨레스 하차 후'],['2/3','2.4 km 기본 · 자라 왕복 +1.4 km'],['2/4','약 1.0 km · 투어 집결 구역까지'],['2/5','약 0.9 km · 아토차역까지 L1 기준'],['2/6','0.45 km · 자라 → 카사 바트요 구간']],
+ 'plan2-day2':[['확인 구간','1.4 km · 시벨레스 광장 → 숙소 · 공항 터미널 내부 도보 제외']],
+ 'plan2-day3':[['기본 동선','2.4 km · 숙소 → 왕궁 → 마요르 광장 → 까르푸 → 솔 → 숙소'],['자라 왕복 선택','+1.4 km · 기본과 합계 3.8 km · 관람·매장 내부와 추가 간식 경유 제외']],
+ 'plan2-day4':[['잠정 집결지까지','약 1.0 km · 숙소 → 솔역 및 테투안역 → 우에스카 거리 · 투어 관람·복귀 제외']],
+ 'plan2-day5':[['마드리드에서','약 0.9 km · 숙소 → 솔역 및 아토차 지하철역 → 기차역 · 산츠 이후 제외']],
+ 'plan2-day6':[['확인 구간','0.45 km · 자라 16번지 → 카사 바트요 · 숙소 왕복과 추가 산책 제외']]
+};
+const transitGuides={
+ 'plan2-day2':[
+  ['공항버스 203 · T1 탑승 위치','T1 도착층 바깥 EMT 정류장 3540. 짐을 찾고 노란 Exprés Aeropuerto 표지를 따라갑니다.','Aeropuerto T1 - Llegadas, Madrid Barajas'],
+  ['공항버스 203 · T2 탑승 위치','T2 도착층 바깥 EMT 정류장 3542. 항공권의 실제 도착 터미널을 기준으로 선택하세요.','Aeropuerto T2 - Llegadas, Madrid Barajas'],
+  ['공항버스 203 · T4 탑승 위치','T4 터미널 바깥 EMT 정류장 5726. T3 도착 시에는 T2 정류장으로 이동합니다.','Aeropuerto T4, parada EMT 5726, Madrid'],
+  ['시벨레스 하차 → 숙소','시내행 203(야간 구글 지도 표기 N27)은 시벨레스에서 하차합니다. 낮 시내행 정류장 69는 레콜레토스 대로 쪽입니다. 시벨레스 광장에서 숙소까지 그란비아 경유 도보 약 20분·1.4km.','Plaza de Cibeles, Madrid',madridStay,'walking']
+ ],
+ 'plan2-day3':[
+  ['숙소 → 왕궁 투어 집결지','Calle de Vergara 경유 도보 약 10분·750m. 투어 안내의 아르메리아 광장 기준입니다.',madridStay,'Plaza de la Armería, Madrid','walking'],
+  ['왕궁 → 마요르 광장 → 까르푸 → 솔','구시가지 도보 동선입니다. 구글 지도에서 왕궁 출발과 솔 도착 사이에 마요르 광장과 까르푸를 표시합니다.','Plaza de la Armería, Madrid','Puerta del Sol, Madrid','walking','Plaza Mayor, Madrid|Carrefour City, Calle Mayor 11, Madrid'],
+  ['솔 → 숙소','Calle del Arenal 경유 도보 약 8분·550m.','Puerta del Sol, Madrid',madridStay,'walking'],
+  ['선택 · 숙소 → 자라 스페인광장점','Calle de Isabel la Católica 경유 도보 약 10분·700m.',madridStay,'ZARA, Plaza de España 19, Madrid','walking']
+ ],
+ 'plan2-day4':[
+  ['숙소 → 솔역 Preciados 입구','Preciados 1번지 입구로 걸어갑니다.',madridStay,solEntrance,'walking'],
+  ['솔역 L1 → 테투안역','Pinar de Chamartín 방향, 환승 없이 Tetuán역 하차. 구글 지도에서 Calle de Huesca의 거리 중심을 기준으로 확인했습니다. 가이드의 실제 집결 주소가 나오면 하차역과 도보 구간을 다시 확인하세요.','Sol Metro, Madrid','Calle de Huesca, Tetuán, Madrid','transit'],
+  ['투어 차량 탑승과 복귀','탑승 지점과 하차 장소는 바우처 확인 전입니다. 복귀지가 테투안 인근으로 확정되면 L1 Valdecarros 방향으로 솔역까지 돌아올 수 있습니다.','Tetuán Metro, Madrid','Sol Metro, Madrid','transit']
+ ],
+ 'plan2-day5':[
+  ['숙소 → 솔역 Preciados 입구','탑승 위치는 Calle de Preciados 1입니다.',madridStay,solEntrance,'walking'],
+  ['솔역 L1 → 아토차역','Valdecarros 방향. Estación del Arte 다음 Atocha에서 하차해 고속열차 출발 구역을 찾습니다.','Sol Metro, Madrid',atochaStation,'transit'],
+  ['산츠역 → 파세이그 데 그라시아','바르셀로나 숙소가 이 지역일 경우, 산츠역 내부에서 Metro L3 표지를 따라 Sants Estació역으로 이동한 뒤 Trinitat Nova 방향 열차에 탑니다.','Sants Estació, Barcelona','Passeig de Gràcia Metro, Barcelona','transit']
+ ],
+ 'plan2-day6':[
+  ['산츠 방면에서 그라시아 거리로 이동할 경우','Sants Estació에서 L3 Trinitat Nova 방향 → Passeig de Gràcia. 실제 출발역은 숙소 주소 확정 후 정합니다.','Sants Estació, Barcelona','Passeig de Gràcia Metro, Barcelona','transit']
+ ]
+};
+const days={
+ 'plan2-day2':[
+  ['12:10 · 인천공항 출발','Incheon International Airport','2027년 2월 2일 마드리드행. 출발 터미널은 예약서에서 확인합니다.'],
+  ['마드리드 공항 도착','Aeropuerto Adolfo Suárez Madrid-Barajas','도착 시각과 터미널은 항공권에서 확인합니다.'],
+  ['마드리드 숙소 도착 · 체크인',madridStay,'마드리드 공항에서 Calle de Trujillos 7의 MyHouseSpain으로 이동합니다. 체크인 후 휴식합니다.']
+ ],
+ 'plan2-day3':[
+  ['오전 후보 · 마드리드 왕궁 한국어 투어','Plaza de la Armería, Palacio Real de Madrid','아르메리아 광장 집결 안내. 국가 공인 가이드와 왕궁 내부를 약 2시간 관람합니다. 당일 시작 시각은 확인 전입니다.'],
+  ['점심 전 · 마요르 광장','Plaza Mayor, Madrid','광장과 구시가지를 가볍게 산책합니다.'],
+  ['점심 · 메손 델 참피뇬','Mesón del Champiñón, Cava de San Miguel 17, Madrid','속을 채운 양송이 철판구이와 소고기 구이. 마요르 광장 바로 옆. 가족 5명이 함께 앉을 테이블이 있는지 먼저 확인하세요.'],
+  ['선택 간식 · 초콜라테리아 1902','Chocolatería 1902, Calle de San Martín 2, Madrid','가족이 쉬어가고 싶을 때 츄러스와 따뜻한 초콜릿.','opt','snack'],
+  ['점심 후 · 까르푸 시티 장보기','Carrefour City, Calle Mayor 11, Madrid','생수, 아침거리, 톨레도 간식을 산 뒤 Calle de Trujillos 7의 숙소로 돌아가 휴식합니다.'],
+  ['오후 선택 · 자라 스페인광장점','ZARA, Plaza de España 19, Madrid','장보기와 휴식 뒤 45~60분. 여성복·남성복·아동복을 한 매장에서 볼 수 있습니다.','opt']
+ ],
+ 'plan2-day4':[
+  ['마드리드 집결 · 우에스카 거리 인근','Calle de Huesca, Tetuán, Madrid','사용자 안내에 따라 우에스카 거리를 집결 예정 구역으로 표시했습니다. 지도 검색은 거리 기준입니다. 상품 안내상 08:20 또는 09:20 집결이며, 정확한 주소와 시각은 바우처에서 확인하세요.'],
+  ['톨레도 대성당','Catedral Primada de Toledo','상품 안내상 가이드 동반 내부 관람. 특별 미사 등 현지 사정에 따라 달라질 수 있습니다.'],
+  ['세고비아 수도교·알카사르','Alcázar de Segovia','로마 수도교와 알카사르를 보고, 상품 안내상 알카사르 내부는 가이드와 관람합니다. 실제 방문 순서는 현장에서 확인하세요.'],
+  ['마드리드 복귀','Madrid, Spain','예정 종료 21:30. 현지 교통에 따라 늦어질 수 있으며 복귀지 주소는 확인 전입니다.']
+ ],
+ 'plan2-day5':[
+  ['MyHouseSpain 체크아웃 · 아토차역으로 출발',madridStay,'Calle de Trujillos 7에서 출발해 11:22 추천 열차에 맞춰 아토차역으로 이동합니다.'],
+  ['11:22 · iryo 인피니타 추천편','Madrid-Puerta de Atocha-Almudena Grandes','아토차 출발, 3시간 17분 소요. 조회가 €45.78. 5인 좌석과 결제액은 확인 전입니다.'],
+  ['14:39 · 바르셀로나 산츠역 도착 예정','Barcelona Sants','11:22 추천편 기준. 산츠역에서 대중교통으로 숙소에 이동하고 휴식합니다.']
+ ],
+ 'plan2-day6':[
+  ['오전 · 여유 있게 시작','Passeig de Gràcia, Barcelona','숙소에서 쉬어 간 뒤 대중교통으로 파세이그 데 그라시아에 이동합니다.'],
+  ['오후 · 그라시아 거리 산책','Passeig de Gràcia, Barcelona','거리와 가우디 건축 외관을 가족 속도에 맞춰 둘러봅니다.'],
+  ['오후 선택 · 자라 쇼핑','ZARA, Passeig de Gràcia 16, Barcelona','산책 동선에서 45~60분을 잡습니다. 여성복·아동복은 파세이그 데 그라시아 16번지, 남성복은 바로 옆 12번지입니다.','opt']
+ ]
+};
+const foodStops={
+ 'plan2-day2':{note:"마드리드 도착일 · 솔–오페라 숙소 근처. 체크인 뒤 영업시간이 맞을 때만 들르고, 늦게 도착하면 다음 날 아침 후보로 사용합니다.",places:[
+  ["제이샤","GEISHA Specialty Coffee, Calle de las Navas de Tolosa 6, Madrid","4.7","플랫화이트"],
+  ["한소 카페 2","HanSo Café 2, Costanilla de los Ángeles 7, Madrid","4.3","카푸치노"],
+  ["산타 에울랄리아","Santa Eulalia Patisserie, Calle del Espejo 12, Madrid","4.4","크루아상"],
+  ["무세오 델 판 가예고","Museo del Pan Gallego, Madrid","4.5","갈리시아 빵·엠파나다"]
+ ]},
+ 'plan2-day3':{note:"왕궁·마요르 광장 일정 중 라 라티나에 들를 때. 산 프란시스코는 점심 전 영업시간을 먼저 확인하세요.",places:[
+  ["루다 카페","Ruda Café, Calle de la Ruda 11, Madrid","4.6","플랫화이트"],
+  ["엘 페로 데 파블로프","El Perro De Pavlov Specialty Coffee, Costanilla de San Pedro 5, Madrid","4.7","에스프레소·플랫화이트"],
+  ["노보 문도","Panadería Novo Mundo, Calle del Carnero 9, Madrid","4.5","크루아상·시나몬롤"],
+  ["오브라도르 산 프란시스코","Obrador San Francisco, Madrid","4.7","사워도우 빵"]
+ ]},
+ 'plan2-day4':{note:"패키지에서 자유시간이 주어질 때만 가까운 곳을 고릅니다. 가이드의 집결 시각을 우선합니다.",places:[
+  ["일 카푸치노 · 톨레도","IL CAPPUCCINO Specialty coffee, Toledo","4.8","카푸치노"],
+  ["코페 랩 · 세고비아","Kofe Lab Specialty Coffee, Bajada de la Canaleja 5, Segovia","4.7","필터커피"],
+  ["산토 토메 · 톨레도","Mazapán Santo Tomé, Calle de Santo Tomé 3, Toledo","4.7","마사판"],
+  ["산타글로리아 · 세고비아","Santagloria Coffee & Bakery, Avenida del Acueducto 24, Segovia","4.6","크루아상·페이스트리"]
+ ]},
+ 'plan2-day5':{note:"마드리드 출발 전 시간이 넉넉할 때만 들를 후보입니다. 아토차역 이동 시간을 우선하세요.",places:[
+  ["다보브","DABOV Specialty Coffee Spain, Calle de Santa Isabel 42, Madrid","4.8","필터커피·카푸치노"],
+  ["오솜 칸틴","Osom Cantine, Calle de Moratín 38, Madrid","4.5","플랫화이트"],
+  ["브라운 베어","Brown Bear Bakery, Plaza de Matute 10, Madrid","4.8","페이스트리"],
+  ["모에가","Moega, Madrid","4.7","갈리시아 엠파나다"]
+ ]},
+ 'plan2-day6':{note:"그라시아 거리와 카사 바트요 동선에서 여유가 있을 때 들릅니다. 커피와 빵은 저녁 전에 영업시간을 확인하세요.",places:[
+  ["블랙버드 발메스점","Blackbird Coffee Corner Balmes, Carrer de València 242, Barcelona","5.0","플랫화이트"],
+  ["시라 보나비스타점","Syra Coffee, Carrer de Bonavista 23, Barcelona","4.8","필터커피"],
+  ["발루아르 프로벤사점","Baluard Barceloneta, Carrer de Provença 279, Barcelona","4.5","아몬드 크루아상"],
+  ["오리고 그라시아점","Origo Bakery, Carrer de Milà i Fontanals 9, Barcelona","4.7","사워도우·포카치아"]
+ ]}
+};
+const nightWalks={
+ 'plan2-day6':['저녁 식사 후 · 카사 바트요 야경','Casa Batlló, Passeig de Gràcia 43, Barcelona','가족 컨디션이 괜찮으면 파세이그 데 그라시아에서 카사 바트요 외관을 봅니다. 현지 산책 15~20분 정도이며, 조명은 당일 상황에 따릅니다.','opt']
+};
+for(const [day,stop] of Object.entries(nightWalks)){
+ days[day].push(stop);
+}
+const mealIndexes={'plan2-day3':[2]};
+for(const [day,indexes] of Object.entries(mealIndexes)){
+ for(const index of indexes)days[day][index][3]='opt';
+}
+for(const [day,entries] of Object.entries(days)){
+ const container=document.querySelector('#'+day+' .daily-stops');
+ for(const [index,[title,query,description,kind]] of entries.entries()){
+  const card=document.createElement('section');card.className=kind==='opt'?'card opt':'card';
+  card.id=day+'-stop-'+(index+1);
+  const heading=document.createElement('strong');heading.textContent=title;
+  const note=document.createElement('div');note.textContent=description;
+  card.append(heading,note,placeActions(query));container.append(card);
+ }
+}
+
+const plan2Visuals={
+ 'plan2-day2':{route:'인천 → 마드리드 공항 → MyHouseSpain',cards:[0,1,2],note:'마드리드 숙소 도착 · Calle de Trujillos 7'},
+ 'plan2-day3':{route:'솔–오페라 거점 · 도보 중심',cards:[0,1,4,5],note:'선택 · 자라 쇼핑과 초콜라테리아 1902'},
+ 'plan2-day4':{route:'톨레도·세고비아 · 한국어 가이드',cards:[0,1,2,3],note:'마드리드 우에스카 거리 인근 집결 · 08:20 또는 09:20 · 예정 종료 21:30'},
+ 'plan2-day5':{route:'마드리드 아토차 → 바르셀로나 산츠 · iryo',cards:[0,1,2],note:'추천 11:22 → 14:39 · 인피니타 €45.78 · 예약 전'},
+ 'plan2-day6':{route:'바르셀로나 · 파세이그 데 그라시아',cards:[0,1,2,3],note:'자라 쇼핑과 저녁 카사 바트요 외관은 선택'}
+};
+const transitionLabels={
+ 'plan2-day2':['숙소 체크인과 휴식'],
+ 'plan2-day4':['마드리드 출발','마드리드 복귀'],
+};
+const overviewRoutes={
+ 'plan2-day3':['2월 3일 · 마드리드 구시가지',['솔–오페라','마드리드 왕궁','마요르 광장·점심','까르푸 장보기'],'도보 중심 · 츄러스는 선택 · 장보기 후 휴식'],
+ 'plan2-day6':['2월 6일 · 바르셀로나',['파세이그 데 그라시아','카사 바트요 외관 · 선택'],'숙소에서 대중교통으로 이동']
+};
+function routeImage([title,stops,note]){
+ const rows=stops.map((stop,i)=>{
+  const y=130+i*89;
+  return '<circle cx="112" cy="'+(y+26)+'" r="21" fill="#006a70"/><text x="112" y="'+(y+34)+'" text-anchor="middle" fill="white" font-size="23">'+(i+1)+'</text><rect x="153" y="'+y+'" width="647" height="52" rx="12" fill="white"/><text x="178" y="'+(y+35)+'" font-size="28" fill="#093b63">'+stop+'</text>';
+ }).join('');
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" font-family="system-ui,sans-serif" font-weight="700"><rect width="900" height="600" rx="16" fill="#e5f3f8"/><rect width="900" height="92" fill="#093b63"/><text x="45" y="58" fill="white" font-size="37">'+title+'</text><path d="M112 156 V'+(156+(stops.length-1)*89)+'" fill="none" stroke="#006a70" stroke-width="5"/>'+rows+'<rect x="50" y="500" width="800" height="56" rx="12" fill="#e7eaec"/><text x="75" y="536" fill="#303940" font-size="23">'+note+'</text></svg>';
+ const image=document.createElement('img');
+ image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+ image.alt=title+'. '+stops.join(' → ')+'. '+note;
+ image.width=900;image.height=600;
+ return image;
+}
+function visualElement(tag,className,content){
+ const element=document.createElement(tag);element.className=className;
+ if(content)element.textContent=content;
+ return element;
+}
+function routeMapPanel(routes,fullDay){
+ const panel=visualElement('section','day-visual google-route-map');
+ panel.append(visualElement('h3','','구글 지도 · 구간별 경로'));
+ const controls=visualElement('div','google-route-controls');
+ const display=visualElement('div','');
+ function showRoute([title,origin,destination,mode,stops=[]]){
+  const route=visualElement('div','');
+  const frame=visualElement('iframe','google-route-frame');
+  frame.loading='lazy';
+  const fullMap=visualElement('a','sub','구글 지도에서 '+title+' 열기');
+  fullMap.target='_blank';
+  fullMap.rel='noopener';
+  const params=new URLSearchParams({api:'1',origin,destination,travelmode:mode});
+  if(stops.length)params.set('waypoints',stops.join('|'));
+  fullMap.href='https://www.google.com/maps/dir/?'+params;
+  frame.title=title+' 구글 지도';
+  frame.src='https://www.google.com/maps?'+new URLSearchParams({saddr:origin,daddr:[...stops,destination].join(' to:'),dirflg:mode==='walking'?'w':'r',output:'embed'});
+  route.append(visualElement('p','sub',title),frame,fullMap);
+  return route;
+ }
+ function selectRoute(index){
+  if(index===0){
+   const maps=fullDay.loop?[fullDay.loop]:fullDay.maps.map(i=>routes[i]);
+   display.replaceChildren(visualElement('p','sub',fullDay.sequence),visualElement('p','sub',fullDay.note),...maps.map(showRoute));
+  }else{
+   display.replaceChildren(showRoute(routes[index-1]));
+  }
+  [...controls.children].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+ }
+ ['일별 전체',...routes.map(([title])=>title)].forEach((title,index)=>{
+  const button=visualElement('button','',title);
+  button.type='button';
+  button.onclick=()=>selectRoute(index);
+  controls.append(button);
+ });
+ panel.append(controls,display);
+ selectRoute(0);
+ return panel;
+}
+const plan2MapPins={
+ 'plan2-day2':[30.6,54.2,78.5],
+ 'plan2-day3':[24.4,38.6,53.2,67.9,82.9],
+ 'plan2-day4':[31.9,47.8,63.6,79.7],
+ 'plan2-day5':[27.5,52,76.6],
+ 'plan2-day6':[31,49,65,84]
+};
+const foodMapPositions={
+ 'plan2-day2':[[13,48],[8,48],[8,55],[13,55]],
+ 'plan2-day3':[[28,80],[17,72],[36,91],[19,85]],
+ 'plan2-day4':[[14,63],[15,45],[12,69],[26,45]],
+ 'plan2-day5':[[19,57],[22,62],[24,61],[29,61]],
+ 'plan2-day6':[[22,73],[39,42],[31,49],[43,31]]
+};
+function addFoodMapPin(mapFrame,position,number,name,query,card){
+ const pin=visualElement('button','pin opt food-pin',number);
+ pin.type='button';
+ pin.style.left=position[0]+'%';
+ pin.style.top=position[1]+'%';
+ pin.title=name;
+ pin.setAttribute('aria-label',number+' '+name+' 장소명 복사 및 상세 보기');
+ pin.setAttribute('aria-controls',card.id);
+ pin.addEventListener('click',()=>{
+  void copyPlace(query);
+  card.scrollIntoView({block:'center'});
+  card.focus({preventScroll:true});
+ });
+ mapFrame.append(pin);
+}
+for(const [day,visual] of Object.entries(plan2Visuals)){
+ const panel=document.getElementById(day),entries=days[day];
+ const mapFrame=visualElement('div','map');
+ const pinRows=plan2MapPins[day];
+ if(pinRows){
+  const image=document.createElement('img');
+  image.src='plan2-feb0'+day.slice(-1)+'-updated.svg';image.width=1536;image.height=1024;
+  image.alt=visual.route+'. '+entries.map(([title],index)=>(index+1)+'. '+title).join(', ');
+  mapFrame.append(image);
+ }else{mapFrame.append(routeImage(overviewRoutes[day]));}
+ panel.querySelector('h2').after(mapFrame);
+ if(day==='plan2-day3'){
+  const tourLabel=visualElement('span','','한국어 투어 · 약 2시간');
+  tourLabel.style.cssText='position:absolute;left:65%;top:27.8%;padding:.05em .25em;background:#dcecf7;color:#093b63;font-size:clamp(8px,2.2vw,21px);font-weight:700;border-radius:3px';
+  mapFrame.append(tourLabel);
+ }
+ const list=panel.querySelector('.daily-stops'),heading=list.previousElementSibling;
+ heading.textContent='시간순 일정';
+ const route=visualElement('div','day-visual');
+ const body=visualElement('div','route-layout');
+ const diagram=visualElement('div','route-diagram');
+ const points=visualElement('div','route-line');
+ const timeline=visualElement('ol','visual-timeline');
+ const snackCards=[];
+ const optionalMapStops=visualElement('div','route-line');
+ entries.forEach(([title,query,,kind,category],index)=>{
+  const card=list.children[index];
+  const isSnack=category==='snack';
+  if(isSnack)snackCards.push(card);
+  card.id=day+'-stop-'+(index+1);card.tabIndex=-1;
+  card.querySelector('strong').prepend((index+1)+'. ');
+  const button=visualElement('button',kind==='opt'?'opt':'');
+  button.type='button';button.setAttribute('aria-controls',card.id);
+  button.append(visualElement('span','route-badge',String(index+1)),document.createTextNode(title));
+  button.onclick=async()=>{if(await copyPlace(query)){card.scrollIntoView({block:'center'});card.focus({preventScroll:true});}};
+  if(!isSnack&&!mealIndexes[day]?.includes(index))points.append(button);
+  if(nightWalks[day]?.[0]===title){
+   const mapButton=button.cloneNode(true);
+   mapButton.onclick=button.onclick;
+   optionalMapStops.append(mapButton);
+  }
+  const mapPosition=day==='plan2-day3'&&index===5?[14,34]:[60.9,pinRows?.[index]];
+  if(mapPosition[1]!==undefined){
+   const pin=button.cloneNode(false);
+   pin.className=kind==='opt'?'pin opt':'pin';
+   pin.textContent=String(index+1);
+   pin.style.left=mapPosition[0]+'%';pin.style.top=mapPosition[1]+'%';
+   pin.title=title;
+   pin.setAttribute('aria-label',title+' 장소명 복사 및 일정 보기');
+   pin.onclick=button.onclick;mapFrame.append(pin);
+  }
+  if(!isSnack&&!mealIndexes[day]?.includes(index))timeline.append(visualElement('li',kind==='opt'?'opt':'',title));
+ });
+ diagram.append(visualElement('p','hint','번호를 누르면 장소명 복사'),points);
+ body.append(diagram,timeline);
+ route.append(visualElement('h3','','이동 동선'),visualElement('p','sub',visual.route+' · 개략도'),body);
+ const summary=visualElement('div','day-visual');
+ const grid=visualElement('div','day-grid');
+ visual.cards.forEach(index=>{
+  if(mealIndexes[day]?.includes(index)||entries[index]?.[4]==='snack')return;
+  const entry=entries[index];
+  const tile=visualElement('div','day-tile');
+  tile.append(visualElement('strong','',entry?entry[0]:transitionLabels[day][-index-1]));
+  if(entry)tile.append(visualElement('span','',entry[2]));
+  grid.append(tile);
+ });
+ summary.append(visualElement('h3','','당일 일정'),grid,visualElement('p','day-note',visual.note));
+ const itineraryFile='plan2-feb0'+day.slice(-1)+(['plan2-day3','plan2-day4'].includes(day)?'-itinerary-updated.svg':'-itinerary.png');
+ const itineraryFrame=visualElement('div','map');
+ const itineraryLink=document.createElement('a');itineraryLink.href=itineraryFile;
+ const itineraryImage=document.createElement('img');
+ if(day==='plan2-day3'||day==='plan2-day4')itineraryImage.src=itineraryFile;
+ itineraryImage.width=1536;itineraryImage.height=1024;
+ itineraryImage.loading='lazy';
+ itineraryImage.alt='2월 '+day.slice(-1)+'일 당일 일정. '+[...grid.querySelectorAll('strong')].map(item=>item.textContent).join(', ')+'. '+visual.note;
+ itineraryImage.addEventListener('error',()=>itineraryFrame.replaceWith(summary),{once:true});
+ itineraryLink.append(itineraryImage);itineraryFrame.append(itineraryLink);
+ if(day==='plan2-day3'){
+  itineraryFrame.append(visualElement('p','day-note','오전 왕궁 한국어 투어 후보 · 약 2시간 · 시작 시각 확인 전'));
+ }
+ if(day==='plan2-day5'||day==='plan2-day6'){
+  mapFrame.after(summary);
+ }else if(optionalMapStops.childElementCount){
+  mapFrame.after(optionalMapStops,itineraryFrame);
+  if(nightWalks[day]){
+   itineraryFrame.append(visualElement('p','day-note','선택 야경 · '+nightWalks[day][0]+' · 현지 산책 15~20분'));
+  }
+ }else if(day==='plan2-day2'){mapFrame.after(summary);}else{mapFrame.after(itineraryFrame);}
+ const food=foodStops[day];
+ if(food||snackCards.length){
+  const choices=visualElement('section','day-visual');
+  choices.append(visualElement('h3','','커피와 베이커리 · 선택 일정'));
+  if(food)choices.append(visualElement('p','sub',food.note));
+  const groups=visualElement('div','day-grid');
+  const categories=food?[['커피',food.places.slice(0,2)],['베이커리',food.places.slice(2)]]:[];
+  for(const [category,places] of categories){
+   const group=visualElement('div','');
+   group.append(visualElement('h4','',category+' · 2곳'));
+   for(const [index,[name,query,rating,menu]] of places.entries()){
+    const number=(category==='커피'?'C':'B')+(index+1);
+    const position=foodMapPositions[day][(category==='커피'?0:2)+index];
+    const card=visualElement('div','card opt');
+    card.id=day+'-food-'+number;
+    card.tabIndex=-1;
+    card.append(visualElement('strong','',number+' · '+name+' · 구글 '+rating+'/5'),visualElement('div','',menu),placeActions(query));
+    addFoodMapPin(mapFrame,position,number,name,query,card);
+    group.append(card);
+   }
+   groups.append(group);
+  }
+  if(food)choices.append(groups);
+  if(snackCards.length){
+   const snacks=visualElement('div','sub');
+   snacks.append(visualElement('h4','','간식'),...snackCards);
+   choices.append(snacks);
+  }
+  mapFrame.after(visualElement('p','hint','회색 C1·C2 커피 / B1·B2 베이커리 · 지도는 개략 위치이며 정확한 주소는 상세 카드에서 확인하세요.'));
+  list.after(choices);
+ }
+ if(day==='plan2-day3'||day==='plan2-day4'){
+  for(const [title,description,position] of [
+   ['숙소 출발',day==='plan2-day3'?'MyHouseSpain에서 왕궁으로 도보 이동합니다.':'MyHouseSpain에서 우에스카 거리 인근 집결지로 이동합니다. 정확한 장소와 시각은 바우처 기준입니다.',10],
+   ['숙소 도착',day==='plan2-day3'?'시내 일정을 마치고 MyHouseSpain으로 돌아옵니다.':'투어가 끝나면 하차 지점에서 MyHouseSpain으로 돌아옵니다. 숙소 도착 시각은 교통과 하차 지점에 따라 달라집니다.',43]
+  ]){
+   const card=visualElement('section','card');
+   card.id=day+(position===10?'-stay-start':'-stay-end');
+   card.tabIndex=-1;
+   card.append(visualElement('strong','',title+' · MyHouseSpain'),visualElement('div','','Calle de Trujillos 7 · '+description),placeActions(madridStay));
+   if(position===10)list.prepend(card);else list.append(card);
+   const pin=visualElement('button','');
+   pin.type='button';
+   const locations=day==='plan2-day3'?[[467,297,355],[467,329,355]]:[[44,870,760],[44,909,760]];
+   const [x,y,width]=locations[position===10?0:1];
+   pin.style.cssText='position:absolute;z-index:2;background:transparent;border:0;border-radius:8px;left:'+x/15.36+'%;top:'+y/10.24+'%;width:'+width/15.36+'%;height:3.8%';
+   pin.setAttribute('aria-controls',card.id);
+   pin.setAttribute('aria-label',title+' · MyHouseSpain 장소명 복사');
+   pin.onclick=()=>{void copyPlace(madridStay);card.scrollIntoView({block:'center'});card.focus({preventScroll:true});};
+   mapFrame.append(pin);
+  }
+ }
+ if(transitGuides[day]){
+  const guide=visualElement('section','day-visual');
+  guide.append(visualElement('h3','','이동 수단과 탑승 위치'));
+  for(const [title,note,origin,destination,travelmode,waypoints] of transitGuides[day]){
+   const item=visualElement('div','sub');
+   const link=visualElement('a','',destination?'구글 지도 길찾기':'구글 지도 정류장 위치');
+   const params=destination?{api:'1',origin,destination,travelmode}:{api:'1',query:origin};
+   if(waypoints)params.waypoints=waypoints;
+   link.href='https://www.google.com/maps/'+(destination?'dir':'search')+'/?'+new URLSearchParams(params);
+   link.target='_blank';
+   link.rel='noopener';
+   item.append(visualElement('strong','',title),visualElement('div','',note),link);
+   guide.append(item);
+  }
+  mapFrame.after(guide);
+ }
+ if(googleRoutes[day]){
+  const routeMap=routeMapPanel(googleRoutes[day],fullDayRoutes[day]);
+  const illustration=visualElement('details','route-art');
+  illustration.append(visualElement('summary','','기존 일정 그림과 장소 번호 보기'));
+  mapFrame.before(routeMap,illustration);
+  illustration.append(mapFrame);
+ }
+ panel.insertBefore(route,heading);
+}
+// Move the existing cards after the chronological list once map pins have been linked.
+for(const [day,indexes] of Object.entries(mealIndexes)){
+ const schedule=document.querySelector('#'+day+' .daily-stops');
+ const cards=indexes.map(index=>document.getElementById(day+'-stop-'+(index+1)));
+ const meals=visualElement('section','daily-stops');
+ const heading=visualElement('h3','','식사 · 선택 일정');
+ heading.id=day+'-meal-heading';
+ meals.setAttribute('aria-labelledby',heading.id);
+ meals.append(heading,...cards);
+ schedule.after(meals);
+ const map=document.querySelector('#'+day+' .map');
+ if(map){
+  map.after(visualElement('p','hint','지도와 당일 일정에 표시된 식사 장소는 모두 선택입니다. 상세 후보는 시간순 일정 아래에 있습니다.'));
+ }
+}
+// Keep this schedule strip next to the top map whenever an itinerary time changes.
+const visibleTimes={
+ plan2:[['항공 일정','2/2 12:10 인천 출발 · 2/15 21:00 파리 출발'],['2/4 투어 안내','08:20 또는 09:20 집결 · 21:30 종료 예정'],['2/5 열차 추천편','11:22 아토차 → 14:39 산츠 · iryo 인피니타 · 예약 전']],
+ 'plan2-day2':[['항공 일정','12:10 인천 출발 · 마드리드 도착 시각 확인 전']],
+ 'plan2-day3':[['오전 후보','왕궁 한국어 투어 약 2시간 · 시작 시각 확인 전'],['왕궁 관람 후','마요르 광장 → 까르푸 장보기 · 점심 후보는 일정 아래 참고'],['오후 선택','휴식 후 자라 스페인광장점 45~60분 · 지도 6번']],
+ 'plan2-day4':[['잠정 집결 구역','마드리드 우에스카 거리 인근 · 정확한 주소는 바우처에서 확인'],['상품 안내','08:20 집결 → 08:30 출발 또는 09:20 집결 → 09:30 출발'],['예정 종료','21:30 · 교통에 따라 늦어질 수 있음 · 가족 예약 전']],
+ 'plan2-day5':[['열차 추천편','11:22 아토차 → 14:39 산츠 · 인피니타 €45.78 · 예약 전']],
+ 'plan2-day6':[['오후 선택','자라 쇼핑 45~60분'],['저녁 선택','카사 바트요 외관 야경']]
+};
+for(const [id,entries] of Object.entries(visibleTimes)){
+ const panel=document.getElementById(id);
+ const guide=visualElement('aside','time-guide');
+ const list=visualElement('ul','');
+ for(const [label,value] of entries){
+  const item=visualElement('li','');item.append(visualElement('strong','',label+' · '),document.createTextNode(value));list.append(item);
+ }
+ guide.append(visualElement('strong','','주요 시각'),visualElement('span','hint',' · 각 장소 현지 시각'),list);
+ if(walkingNotes[id]){
+  const walking=visualElement('ul','');
+  for(const [label,value] of walkingNotes[id]){
+   const item=visualElement('li','');
+   item.append(visualElement('strong','',label+' · '),document.createTextNode(value));
+   walking.append(item);
+  }
+  guide.append(visualElement('strong','','도보 거리 · 구글 지도 기준'),walking);
+ }
+ const topMap=panel.querySelector('.google-route-map')||panel.querySelector('.map');
+ if(topMap){topMap.before(guide);}else{panel.querySelector('h2').after(guide);}
+}
+const panels=[...document.querySelectorAll('[data-panel]')];
+const tabs=document.querySelector('.day-tabs');
+for(const panel of panels){
+ const tab=document.createElement('a');
+ tab.href='#'+panel.id;
+ tab.textContent=panel.dataset.label;
+ tabs.append(tab);
+}
+function showDay(){
+ const requested=location.hash.slice(1);
+ const active=panels.some(panel=>panel.id===requested)?requested:'plan2';
+ panels.forEach(panel=>{panel.hidden=panel.id!==active;});
+ for(const tab of tabs.querySelectorAll('a')){
+  if(tab.hash==='#'+active)tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current');
+ }
+}
+window.addEventListener('hashchange',showDay);
+showDay();
+</script>
+</html>
