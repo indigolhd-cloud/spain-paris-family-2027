@@ -36,7 +36,7 @@
 <li><a href="#plan2-day2"><strong>2/2 마드리드 도착</strong></a> — 공항에서 MyHouseSpain으로 이동해 체크인.</li>
 <li><a href="#plan2-day3"><strong>2/3 마드리드</strong></a> — 오전 왕궁 한국어 투어 후보, 마요르 광장, 장보기, 오후 선택 자라 쇼핑.</li>
 <li><a href="#plan2-day4"><strong>2/4 톨레도·세고비아</strong></a> — 마드리드 우에스카 거리 인근 집결 예정. 한국어 가이드와 대성당·알카사르 관람 후 복귀.</li>
-<li><a href="#plan2-day5"><strong>2/5 마드리드 → 바르셀로나</strong></a> — MyHouseSpain 체크아웃 → 아토차 → 산츠.</li>
+<li><a href="#plan2-day5"><strong>2/5 마드리드 → 바르셀로나</strong></a> — MyHouseSpain 체크아웃 → 택시로 아토차역 → iryo로 산츠역.</li>
 <li><a href="#plan2-day6"><strong>2/6 바르셀로나</strong></a> — 그라시아 거리 산책, 선택 자라 쇼핑과 카사 바트요 야경.</li>
 <li><strong>2/5~12 바르셀로나 · 7박 / 2/12~15 파리 · 3박</strong></li>
 </ul>
@@ -124,7 +124,7 @@ const googleRoutes={
   ['테투안역 → 우에스카 거리','Tetuán Metro, Madrid','Calle de Huesca, Tetuán, Madrid','walking']
  ],
  'plan2-day5':[
-  ['숙소 → 아토차역',madridStay,atochaStation,'transit'],
+  ['숙소 → 아토차 고속열차역 · 택시',madridStay,atochaStation,'driving'],
   ['산츠역 → 그라시아역 (숙소 미정)',barcelonaSants,'Passeig de Gràcia Metro, Barcelona','transit']
  ],
  'plan2-day6':[
@@ -136,15 +136,15 @@ const fullDayRoutes={
  'plan2-day2':{sequence:'12:10 인천 출발 → 마드리드 공항 도착 → 203번 공항버스 → 시벨레스 → MyHouseSpain 체크인',route:['마드리드 공항 T1 → MyHouseSpain','Aeropuerto T1 - Llegadas, Madrid',madridStay,'transit'],note:'전체 지도는 T1에서 숙소까지의 대중교통 검색입니다. 203번 공항버스와 시벨레스 이후 도보 경로는 구간 버튼에서 따로 확인할 수 있습니다.'},
  'plan2-day3':{sequence:'MyHouseSpain 출발 → 왕궁 → 마요르 광장 → 까르푸 → 솔 → MyHouseSpain 복귀',loop:['기본 도보 2.4 km · 숙소 출발·복귀',madridStay,madridStay,'walking',[armeria,'Plaza Mayor, Madrid','Carrefour City, Calle Mayor 11, Madrid',solSquare]],note:'오후 자라는 숙소에서 별도 왕복하는 선택 일정입니다.'},
  'plan2-day4':{sequence:'MyHouseSpain → 솔역 L1 → 테투안역 → 우에스카 인근 잠정 집결 → 톨레도·세고비아 투어 → 마드리드 하차 → MyHouseSpain',maps:[0],note:'지도는 숙소에서 잠정 집결지까지 표시합니다. 테투안역 이후 도보는 구간 버튼에서 확인할 수 있고, 투어 차량 경로와 정확한 탑승·하차 위치는 운영사 확인 전입니다.'},
- 'plan2-day5':{sequence:'MyHouseSpain 체크아웃 → 솔역 L1 → 아토차 → iryo 11:22 출발 → 14:39 산츠 도착 → 바르셀로나 숙소',maps:[0,1],note:'열차는 추천편입니다. 산츠 이후 지도는 그라시아 방면 예시이며 숙소는 미정입니다.'},
+ 'plan2-day5':{sequence:'MyHouseSpain 체크아웃 → 택시 → 아토차 고속열차역 → iryo 11:22 출발 → 14:39 산츠 도착 → 바르셀로나 숙소',maps:[0,1],note:'아토차역 10:15~10:25 도착 목표는 11:22 추천 열차 기준입니다. 산츠 이후 지도는 그라시아 방면 예시입니다.'},
  'plan2-day6':{sequence:'바르셀로나 숙소 → 그라시아 거리 → 선택 자라 쇼핑 → 선택 카사 바트요 야경 → 숙소 복귀',maps:[0],note:'숙소 주소가 정해지면 출발·복귀 경로를 확정할 수 있습니다.'}
 };
 const walkingNotes={
- 'plan2':[['2/2','1.4 km · 시벨레스 하차 후'],['2/3','2.4 km 기본 · 자라 왕복 +1.4 km'],['2/4','약 1.0 km · 투어 집결 구역까지'],['2/5','약 0.9 km · 아토차역까지 L1 기준'],['2/6','0.45 km · 자라 → 카사 바트요 구간']],
+ 'plan2':[['2/2','1.4 km · 시벨레스 하차 후'],['2/3','2.4 km 기본 · 자라 왕복 +1.4 km'],['2/4','약 1.0 km · 투어 집결 구역까지'],['2/5','숙소 → 아토차역은 택시 · 하차 후 역 내부 도보'],['2/6','0.45 km · 자라 → 카사 바트요 구간']],
  'plan2-day2':[['확인 구간','1.4 km · 시벨레스 광장 → 숙소 · 공항 터미널 내부 도보 제외']],
  'plan2-day3':[['기본 동선','2.4 km · 숙소 → 왕궁 → 마요르 광장 → 까르푸 → 솔 → 숙소'],['자라 왕복 선택','+1.4 km · 기본과 합계 3.8 km · 관람·매장 내부와 추가 간식 경유 제외']],
  'plan2-day4':[['잠정 집결지까지','약 1.0 km · 숙소 → 솔역 및 테투안역 → 우에스카 거리 · 투어 관람·복귀 제외']],
- 'plan2-day5':[['마드리드에서','약 0.9 km · 숙소 → 솔역 및 아토차 지하철역 → 기차역 · 산츠 이후 제외']],
+ 'plan2-day5':[['마드리드에서','숙소에서 아토차역까지 택시 · 역 내부 도보 거리는 배정된 탑승구에 따라 달라집니다.']],
  'plan2-day6':[['확인 구간','0.45 km · 자라 16번지 → 카사 바트요 · 숙소 왕복과 추가 산책 제외']]
 };
 const transitGuides={
@@ -166,8 +166,7 @@ const transitGuides={
   ['투어 차량 탑승과 복귀','탑승 지점과 하차 장소는 바우처 확인 전입니다. 복귀지가 테투안 인근으로 확정되면 L1 Valdecarros 방향으로 솔역까지 돌아올 수 있습니다.','Tetuán Metro, Madrid','Sol Metro, Madrid','transit']
  ],
  'plan2-day5':[
-  ['숙소 → 솔역 Preciados 입구','탑승 위치는 Calle de Preciados 1입니다.',madridStay,solEntrance,'walking'],
-  ['솔역 L1 → 아토차역','Valdecarros 방향. Estación del Arte 다음 Atocha에서 하차해 고속열차 출발 구역을 찾습니다.','Sol Metro, Madrid',atochaStation,'transit'],
+  ['숙소 → 아토차 고속열차역 · 택시','기사에게 Madrid Puerta de Atocha–Almudena Grandes, Salidas de Alta Velocidad라고 보여주세요. 승객 5명과 캐리어 3개가 들어가는 차량을 요청하고, 10:15~10:25 하차를 목표로 합니다.',madridStay,atochaStation,'driving'],
   ['산츠역 → 파세이그 데 그라시아','바르셀로나 숙소가 이 지역일 경우, 산츠역 내부에서 Metro L3 표지를 따라 Sants Estació역으로 이동한 뒤 Trinitat Nova 방향 열차에 탑니다.','Sants Estació, Barcelona','Passeig de Gràcia Metro, Barcelona','transit']
  ],
  'plan2-day6':[
@@ -195,8 +194,8 @@ const days={
   ['마드리드 복귀','Madrid, Spain','예정 종료 21:30. 현지 교통에 따라 늦어질 수 있으며 복귀지 주소는 확인 전입니다.']
  ],
  'plan2-day5':[
-  ['MyHouseSpain 체크아웃 · 아토차역으로 출발',madridStay,'Calle de Trujillos 7에서 출발해 11:22 추천 열차에 맞춰 아토차역으로 이동합니다.'],
-  ['11:22 · iryo 인피니타 추천편','Madrid-Puerta de Atocha-Almudena Grandes','아토차 출발, 3시간 17분 소요. 조회가 €45.78. 5인 좌석과 결제액은 확인 전입니다.'],
+  ['MyHouseSpain 체크아웃 · 택시로 아토차역',madridStay,'승객 5명과 캐리어 3개를 실을 차량으로 Calle de Trujillos 7에서 출발합니다. 아토차 고속열차역 10:15~10:25 도착을 목표로 합니다.'],
+  ['11:22 · iryo 인피니타 추천편','Madrid-Puerta de Atocha-Almudena Grandes','하차 후 Salidas / Alta Velocidad 표지 → 전광판 → 짐 보안검색 → 승차권 QR 검사 순서입니다. 10:52까지 탑승구 도착, 11:20 열차 문 닫힘. 열차 소요 3시간 17분 · 조회가 €45.78.'],
   ['14:39 · 바르셀로나 산츠역 도착 예정','Barcelona Sants','11:22 추천편 기준. 산츠역에서 대중교통으로 숙소에 이동하고 휴식합니다.']
  ],
  'plan2-day6':[
@@ -309,7 +308,7 @@ const plan2Visuals={
  'plan2-day2':{route:'인천 → 마드리드 공항 → MyHouseSpain',cards:[0,1,2],note:'마드리드 숙소 도착 · Calle de Trujillos 7'},
  'plan2-day3':{route:'솔–오페라 거점 · 도보 중심',cards:[0,1,4,5],note:'선택 · 자라 쇼핑과 초콜라테리아 1902'},
  'plan2-day4':{route:'톨레도·세고비아 · 한국어 가이드',cards:[0,1,2,3],note:'마드리드 우에스카 거리 인근 집결 · 08:20 또는 09:20 · 예정 종료 21:30'},
- 'plan2-day5':{route:'마드리드 아토차 → 바르셀로나 산츠 · iryo',cards:[0,1,2],note:'추천 11:22 → 14:39 · 인피니타 €45.78 · 예약 전'},
+ 'plan2-day5':{route:'숙소 → 택시 → 아토차 → iryo → 바르셀로나 산츠',cards:[0,1,2],note:'추천 11:22 → 14:39 · 인피니타 €45.78 · 예약 전'},
  'plan2-day6':{route:'바르셀로나 · 파세이그 데 그라시아',cards:[0,1,2,3],note:'자라 쇼핑과 저녁 카사 바트요 외관은 선택'}
 };
 const transitionLabels={
@@ -353,7 +352,7 @@ function routeMapPanel(routes,fullDay){
   if(stops.length)params.set('waypoints',stops.join('|'));
   fullMap.href='https://www.google.com/maps/dir/?'+params;
   frame.title=title+' 구글 지도';
-  frame.src='https://www.google.com/maps?'+new URLSearchParams({saddr:origin,daddr:[...stops,destination].join(' to:'),dirflg:mode==='walking'?'w':'r',output:'embed'});
+  frame.src='https://www.google.com/maps?'+new URLSearchParams({saddr:origin,daddr:[...stops,destination].join(' to:'),dirflg:{walking:'w',transit:'r',driving:'d'}[mode],output:'embed'});
   route.append(visualElement('p','sub',title),frame,fullMap);
   return route;
  }
@@ -594,7 +593,7 @@ const visibleTimes={
  'plan2-day2':[['항공 일정','12:10 인천 출발 · 마드리드 도착 시각 확인 전']],
  'plan2-day3':[['오전 후보','왕궁 한국어 투어 약 2시간 · 시작 시각 확인 전'],['왕궁 관람 후','마요르 광장 → 까르푸 장보기 · 점심 후보는 일정 아래 참고'],['오후 선택','휴식 후 자라 스페인광장점 45~60분 · 지도 6번']],
  'plan2-day4':[['잠정 집결 구역','마드리드 우에스카 거리 인근 · 정확한 주소는 바우처에서 확인'],['상품 안내','08:20 집결 → 08:30 출발 또는 09:20 집결 → 09:30 출발'],['예정 종료','21:30 · 교통에 따라 늦어질 수 있음 · 가족 예약 전']],
- 'plan2-day5':[['열차 추천편','11:22 아토차 → 14:39 산츠 · 인피니타 €45.78 · 예약 전']],
+ 'plan2-day5':[['택시 도착 목표','10:15~10:25 · 아토차 고속열차역'],['탑승구 도착','10:52까지 · 11:20 열차 문 닫힘'],['열차 추천편','11:22 아토차 → 14:39 산츠 · 인피니타 €45.78 · 예약 전']],
  'plan2-day6':[['오후 선택','자라 쇼핑 45~60분'],['저녁 선택','카사 바트요 외관 야경']]
 };
 for(const [id,entries] of Object.entries(visibleTimes)){
