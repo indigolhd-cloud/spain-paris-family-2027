@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2027 스페인·파리 가족여행</title>
 <style>
+.know-before{margin-top:.75rem;border:1px solid #c5d9df;border-radius:9px;background:#f4fafb}.know-before summary{cursor:pointer;padding:.5rem .75rem;color:#005259;font-weight:700}.know-before summary .when-open,.know-before[open] summary .when-closed{display:none}.know-before[open] summary .when-open{display:inline}.know-before article{padding:0 .75rem .75rem}.know-before article p{margin:.35rem 0}.know-before article+article{border-top:1px solid #c5d9df;padding-top:.6rem}
 .google-route-frame{display:block;width:100%;height:clamp(340px,60vw,540px);border:0;background:#e5f3f8}.google-route-controls{display:flex;gap:.5rem;flex-wrap:wrap;margin:.75rem 1rem}.google-route-controls button{font:inherit;padding:.45rem .65rem;border:1px solid #006a70;border-radius:7px;background:white;color:#005259}.google-route-controls button[aria-pressed=true]{background:#006a70;color:white}.route-art>summary{cursor:pointer;color:#005259;padding:.5rem 0}
 *{box-sizing:border-box}body{margin:0;background:#edf5f5;color:#132f36;font:1rem/1.55 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:1.2rem}h1{line-height:1.2;margin:.5rem 0}h2{margin-top:1.5rem}.map{position:relative;margin:1rem 0}.map img{display:block;width:100%;border-radius:12px}.pin{position:absolute;transform:translate(-50%,-50%);border:2px solid white;background:#006a70;color:white;border-radius:50%;min-width:44px;min-height:44px;font-weight:700}.pin.opt{background:#a94710}.pin.shop{background:#533293}button,a{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #ae4b00;outline-offset:3px}.card{background:white;padding:1rem;border-radius:12px;margin:.6rem 0}.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.5rem}.actions>*{font:inherit;padding:.55rem .7rem;border:1px solid #006a70;border-radius:8px;background:white;color:#005259}.choice{color:#9e3c08;font-weight:700}.hint{color:#37575d}input{width:100%;font:inherit;padding:.6rem;margin-top:.5rem}#status{min-height:1.5em}@media(max-width:520px){.pin{min-width:36px;min-height:36px}.map{margin-bottom:1.5rem}}
 .map{aspect-ratio:3 / 2}.map img{height:auto;aspect-ratio:3 / 2;object-fit:contain}
@@ -239,6 +240,52 @@ const foodStops={
 const nightWalks={
  'plan2-day6':['저녁 식사 후 · 카사 바트요 야경','Casa Batlló, Passeig de Gràcia 43, Barcelona','가족 컨디션이 괜찮으면 파세이그 데 그라시아에서 카사 바트요 외관을 봅니다. 현지 산책 15~20분 정도이며, 조명은 당일 상황에 따릅니다.','opt']
 };
+const landmarkNotes={
+ 'Plaza de la Armería, Palacio Real de Madrid':[
+  ['마드리드 왕궁','스페인 왕실의 공식 행사가 열리는 궁전이에요. 옥좌는 왕이 공식 행사에서 앉는 자리예요. 왕궁의 왕실 소장품에는 스트라디바리라는 장인이 만든 현악기도 있어요.','옥좌의 방에서는 왕좌 주변을 어떤 색과 재료로 꾸몄는지 살펴보세요.','https://www.patrimonionacional.es/en/visita/royal-palace-madrid']
+ ],
+ 'Plaza Mayor, Madrid':[
+  ['마요르 광장','17세기에 조성된 광장이에요. 한가운데서 말을 타고 있는 사람은 펠리페 3세예요. 광장을 둘러싼 건물 아래에는 아치가 이어져 있어요.','아치 아래를 걸어보고, 비나 강한 햇볕이 올 때 왜 이런 통로가 편리한지 생각해 보세요.','https://www.esmadrid.com/en/72-hours-madrid']
+ ],
+ 'Puerta del Sol, Madrid':[
+  ['푸에르타 델 솔','광장 바닥의 ‘0 km’ 표지는 마드리드에서 여러 방향으로 뻗는 스페인 주요 도로의 거리 기준점이에요. 광장에는 곰이 나무에 앞발을 얹은 동상도 있어요.','시계가 달린 건물 앞 바닥에서 ‘0 km’를 찾아보고, 지도에 거리 기준점이 있으면 어떤 점이 편할지 생각해 보세요.','https://www.esmadrid.com/informacion-turistica/puerta-del-sol']
+ ],
+ 'Plaza de Cibeles, Madrid':[
+  ['시벨레스 광장','분수의 여신 시벨레스는 사자 두 마리가 끄는 마차에 타고 있어요. 레알 마드리드 팬들이 우승을 축하하러 모이는 곳이기도 해요.','지나갈 때 광장 가장자리에서 사자 두 마리를 찾아보세요.','https://www.esmadrid.com/en/madrid-neighbourhoods/paseo-arte']
+ ],
+ 'Catedral Primada de Toledo':[
+  ['톨레도 대성당','뾰족한 아치와 높이 솟은 공간이 특징인 고딕 성당이에요. 안쪽 제단 뒤의 ‘엘 트란스파렌테’는 천장 쪽에서 들어오는 햇빛과 조각을 함께 이용한 작품이에요.','천장과 벽을 올려다보고, 빛이 어디에서 들어와 조각의 어느 부분을 밝히는지 찾아보세요.','https://www.catedralprimada.es/en/the-cathedral/points-of-interest/the-transparente/']
+ ],
+ 'Alcázar de Segovia':[
+  ['세고비아 로마 수도교','로마 시대에 도시로 물을 보내려고 만든 시설이에요. 물은 위쪽 수로로 흘렀고, 아치를 이루는 화강암 블록은 모르타르 같은 접착 재료 없이 맞물려 있어요.','아치 꼭대기의 돌을 찾아보세요. 돌이 누르는 힘이 양옆 기둥으로 어떻게 전달될지 손으로 그려 보세요.','https://turismodesegovia.com/en/arquitectura-civil/obras-de-ingenieria/aqueduct'],
+  ['세고비아 알카사르','두 강 사이의 높은 바위 위에 세운 중세 성이에요. 왕이 머무는 궁전이자 도시를 지키는 요새로 쓰였어요.','성을 밖에서 보고, 주변보다 높은 곳에 지으면 멀리서 오는 사람을 알아보기 왜 유리한지 생각해 보세요.','https://www.turismodesegovia.com/en/monuments/alcazar-royal-residence']
+ ],
+ 'Passeig de Gràcia, Barcelona':[
+  ['파세이그 데 그라시아','카사 바트요와 카사 아마틀레르, 카사 예오 모레라는 같은 블록에 있지만 서로 다른 건축가가 설계했어요. 그래서 건물마다 창문과 지붕의 모양이 달라요.','같은 거리에서 건물 두 채를 골라 창문, 발코니, 지붕 중 가장 다른 부분을 하나씩 찾아보세요.','https://bid.barcelonaturisme.com/wv3/en/page/3105/casa-lleo-morera.html']
+ ],
+ 'Casa Batlló, Passeig de Gràcia 43, Barcelona':[
+  ['카사 바트요','가우디가 고쳐 지은 건물이에요. 지붕의 알록달록한 기와는 용의 비늘을, 발코니 난간은 가면을 떠올리게 해요. 지붕을 카탈루냐의 성 조르디와 용 전설에 빗대어 보는 해석도 있어요.','길 건너에서 지붕과 발코니를 보고, 가족끼리 각자 무엇처럼 보이는지 이야기해 보세요.','https://www.casabatllo.es/en/antoni-gaudi/casa-batllo/facade/']
+ ]
+};
+function addLandmarkNotes(card,place){
+ const notes=landmarkNotes[place];
+ if(!notes)return;
+ const details=visualElement('details','know-before');
+ const summary=visualElement('summary','');
+ const label=notes.map(([title])=>title).join('·');
+ summary.setAttribute('aria-label',label+' 알고가기');
+ details.addEventListener('toggle',()=>summary.setAttribute('aria-label',label+(details.open?' 닫기':' 알고가기')));
+ summary.append(visualElement('span','when-closed','알고가기'),visualElement('span','when-open','닫기'));
+ details.append(summary);
+ for(const [title,story,activity,source] of notes){
+  const article=visualElement('article','');
+  const link=visualElement('a','','공식 안내');
+  link.href=source;link.target='_blank';link.rel='noopener';
+  article.append(visualElement('strong','',title),visualElement('p','',story),visualElement('p','','현장에서 찾아보기 · '+activity),link);
+  details.append(article);
+ }
+ card.append(details);
+}
 for(const [day,stop] of Object.entries(nightWalks)){
  days[day].push(stop);
 }
@@ -254,6 +301,7 @@ for(const [day,entries] of Object.entries(days)){
   const heading=document.createElement('strong');heading.textContent=title;
   const note=document.createElement('div');note.textContent=description;
   card.append(heading,note,placeActions(query));container.append(card);
+  if(query!=='Passeig de Gràcia, Barcelona'||title.includes('산책'))addLandmarkNotes(card,query);
  }
 }
 
@@ -485,6 +533,7 @@ for(const [day,visual] of Object.entries(plan2Visuals)){
    card.id=day+(position===10?'-stay-start':'-stay-end');
    card.tabIndex=-1;
    card.append(visualElement('strong','',title+' · MyHouseSpain'),visualElement('div','','Calle de Trujillos 7 · '+description),placeActions(madridStay));
+   if(day==='plan2-day3'&&title==='숙소 도착')addLandmarkNotes(card,solSquare);
    if(position===10)list.prepend(card);else list.append(card);
    const pin=visualElement('button','');
    pin.type='button';
@@ -509,6 +558,7 @@ for(const [day,visual] of Object.entries(plan2Visuals)){
    link.target='_blank';
    link.rel='noopener';
    item.append(visualElement('strong','',title),visualElement('div','',note),link);
+   if(origin===cibeles)addLandmarkNotes(item,cibeles);
    guide.append(item);
   }
   mapFrame.after(guide);
